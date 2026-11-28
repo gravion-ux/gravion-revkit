@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gravion-revkit"
+version = "0.1.0"
+description = "Safe reverse-engineering triage: one evidence-linked case file across binary, mobile, web and API artifacts."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Priyanshu Kumar Thakur" }]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+revkit = "gravion_revkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
