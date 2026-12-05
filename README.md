@@ -66,3 +66,34 @@ include malformed-input cases, so parser regressions fail loudly.
 MIT — see [LICENSE](LICENSE). Security policy: [SECURITY.md](SECURITY.md).
 
 Built by Priyanshu Kumar Thakur.
+
+## Supported formats
+
+| Format | What triage extracts |
+| --- | --- |
+| PE (Windows) | Sections, imports, exports, entropy per section |
+| ELF (Linux) | Sections, dynamic symbols |
+| Mach-O (macOS) | Load commands, linked dylibs |
+| APK (Android) | Permissions, components, native libraries, DEX class index |
+| JS bundles | Endpoints, URLs, secret-pattern hits with placeholder filtering |
+| HAR captures | Endpoint inventory: method, host, path, status |
+
+## Scope and limitations
+
+- Triage, not verdict: the report ranks findings and recommends next
+  tools; it does not execute samples and does not declare a file
+  malicious.
+- Structural verification means spoofed or truncated headers fall
+  through to `unknown` rather than producing confident nonsense, but
+  heavily packed or encrypted payloads will still hide their contents.
+- Analyse files you own or are authorised to examine, in an isolated
+  environment where that is appropriate.
+
+## How it works
+
+Format detection runs first and verifies structure before any parser
+trusts the header. Hashes and entropy are computed overall and per
+section, strings are extracted with offsets, IOCs and encoded blobs
+(base64/hex) are surfaced, and every observation is folded into a
+ranked finding list with a recommended next step, so the first five
+minutes of an investigation start from evidence instead of guesswork.
